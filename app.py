@@ -553,6 +553,8 @@ elif menu == "Tentang Aplikasi":
 # ==================================================
 
 # ==================================================
+
+# ==================================================
 # 10. FOOTER
 # ==================================================
 
@@ -572,27 +574,20 @@ st.markdown("""
     color: #247447;
     font-size: 20px;
     font-weight: 700;
-    margin-bottom: 5px;
 }
 
 .footer .creator {
     color: #247447;
     font-weight: 600;
     font-size: 14px;
-    margin-top: 15px;
 }
 </style>
 
 <div class="footer">
     <h3>🍅 TOMATO CARE</h3>
-
     <p>Smart Tomato Disease Detection System</p>
     <p>Final Project - Pengolahan Citra Digital</p>
-
-    <p class="creator">
-        Developed by Fadel Ahmad Prasetya
-    </p>
-
+    <p class="creator">Developed by Fadel Ahmad Prasetya</p>
     <p>© 2026 Tomato Care. All Rights Reserved.</p>
 </div>
 """, unsafe_allow_html=True)
