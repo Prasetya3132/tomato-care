@@ -1,4 +1,5 @@
-
+import os
+import urllib.request
 import streamlit as st
 import tensorflow as tf
 import numpy as np
@@ -205,19 +206,25 @@ DISEASE_INFO = {
 }
 
 # ==================================================
+# ==================================================
 # 4. LOAD MODEL VGG16
 # ==================================================
 
+MODEL_URL = "https://huggingface.co/Prasetya3132/tomato-care-model/resolve/main/best_model.keras"
+MODEL_PATH = "best_model.keras"
+
 @st.cache_resource
 def load_model():
-    return tf.keras.models.load_model("best_model.keras")
+    if not os.path.exists(MODEL_PATH):
+        urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+
+    return tf.keras.models.load_model(MODEL_PATH)
 
 try:
     model = load_model()
 except Exception as e:
     st.error(f"Model gagal dimuat: {e}")
     st.stop()
-
 # ==================================================
 # 5. NAVIGASI SIDEBAR
 # ==================================================
